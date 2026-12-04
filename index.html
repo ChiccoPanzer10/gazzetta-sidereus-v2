@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Gazzetta del Sidereus - Filosofia ed Educazione Civica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*
+{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root
+{
+--notte:#0b1020;
+--blu:#2f4bff;
+--ambra:#ffb62e;
+--testo:#171a24;
+--tenue:#5b6072;
+--fondo:#f5f6f9;
+}
+
+html
+{
+scroll-behavior:smooth;
+}
+
+body
+{
+font-family:'Manrope',system-ui,sans-serif;
+background:var(--fondo);
+color:var(--testo);
+line-height:1.7;
+}
+
+header
+{
+position:relative;
+overflow:hidden;
+background:var(--notte);
+color:#fff;
+padding:110px max(24px,calc((100% - 1050px)/2)) 100px;
+}
+
+header::after
+{
+content:"";
+position:absolute;
+width:130px;
+height:130px;
+border-radius:50%;
+background:var(--ambra);
+right:12%;
+top:50px;
+box-shadow:-190px 110px 0 -60px #fff,-105px 61px 0 -62px #fff,105px -61px 0 -61px #fff,170px -98px 0 -63px #fff;
+}
+
+header>*
+{
+position:relative;
+z-index:1;
+}
+
+.sottotitolo-alto
+{
+color:var(--ambra);
+font-weight:700;
+font-size:.95rem;
+margin-bottom:18px;
+}
+
+header h1
+{
+font-family:'Space Grotesk',system-ui,sans-serif;
+font-size:clamp(2.8rem,8vw,5.6rem);
+line-height:1;
+letter-spacing:-.035em;
+max-width:9.5em;
+margin-bottom:24px;
+}
+
+header p
+{
+font-size:1.2rem;
+color:#b9c0d8;
+}
+
+nav
+{
+position:sticky;
+top:0;
+z-index:10;
+background:var(--notte);
+border-top:1px solid #ffffff1f;
+padding:12px max(24px,calc((100% - 1050px)/2));
+}
+
+nav a
+{
+display:inline-block;
+background:#fff;
+color:var(--notte);
+text-decoration:none;
+font-weight:700;
+font-size:.9rem;
+padding:7px 18px;
+border-radius:99px;
+}
+
+nav a:hover
+{
+background:var(--ambra);
+}
+
+main
+{
+max-width:1098px;
+margin:0 auto;
+padding:72px 24px 0;
+}
+
+h2,h3
+{
+font-family:'Space Grotesk',system-ui,sans-serif;
+letter-spacing:-.02em;
+line-height:1.2;
+}
+
+h2
+{
+font-size:clamp(1.9rem,4vw,2.6rem);
+margin-bottom:28px;
+}
+
+.blocco-appunti
+{
+display:grid;
+grid-template-columns:240px minmax(0,1fr);
+column-gap:40px;
+background:#fff;
+border-radius:20px;
+padding:40px;
+margin-bottom:20px;
+scroll-margin-top:80px;
+}
+
+.blocco-appunti h3
+{
+grid-row:1/span 2;
+font-size:1.5rem;
+}
+
+.blocco-appunti h3::before
+{
+content:"";
+display:block;
+width:36px;
+height:5px;
+background:var(--blu);
+margin-bottom:18px;
+}
+
+.blocco-appunti p
+{
+grid-column:2;
+font-size:1.04rem;
+color:#333747;
+}
+
+.blocco-appunti p+p
+{
+margin-top:14px;
+}
+
+.sezione-rubriche
+{
+padding-top:76px;
+scroll-margin-top:40px;
+}
+
+.sezione-rubriche h2
+{
+margin-bottom:6px;
+}
+
+.descrizione-sezione
+{
+color:var(--tenue);
+margin-bottom:30px;
+}
+
+.griglia-link
+{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:20px;
+}
+
+.card-articolo
+{
+position:relative;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+background:#fff;
+border-radius:20px;
+padding:28px;
+transition:background .2s,color .2s,transform .2s;
+}
+
+.etichetta-materia
+{
+display:inline-block;
+background:#e9ecff;
+color:#1e32b8;
+font-size:.78rem;
+font-weight:700;
+padding:4px 12px;
+border-radius:99px;
+margin-bottom:18px;
+}
+
+.card-articolo h3
+{
+font-size:1.4rem;
+margin-bottom:12px;
+}
+
+.card-articolo p
+{
+font-size:.96rem;
+color:var(--tenue);
+margin-bottom:26px;
+}
+
+.btn-leggi
+{
+align-self:flex-start;
+color:var(--blu);
+font-weight:700;
+text-decoration:none;
+}
+
+.btn-leggi::after
+{
+content:"";
+position:absolute;
+inset:0;
+border-radius:20px;
+}
+
+.card-articolo:hover,.card-articolo:focus-within
+{
+background:var(--blu);
+color:#fff;
+transform:translateY(-4px);
+}
+
+.card-articolo:hover :is(p,.btn-leggi),.card-articolo:focus-within :is(p,.btn-leggi)
+{
+color:#fff;
+}
+
+footer
+{
+margin-top:90px;
+background:var(--notte);
+color:#b9c0d8;
+text-align:center;
+padding:40px 24px;
+font-size:.9rem;
+}
+
+@media(max-width:860px)
+{
+.griglia-link
+{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+}
+
+@media(max-width:640px)
+{
+header
+{
+padding-top:170px;
+padding-bottom:60px;
+}
+
+header::after
+{
+width:80px;
+height:80px;
+top:50px;
+right:90px;
+box-shadow:-70px 20px 0 -35px #fff,-45px 13px 0 -36px #fff,52px -15px 0 -36px #fff,72px -21px 0 -37px #fff;
+}
+
+.blocco-appunti
+{
+display:block;
+padding:26px;
+}
+
+.blocco-appunti h3
+{
+margin-bottom:16px;
+}
+
+.griglia-link
+{
+grid-template-columns:minmax(0,1fr);
+}
+}
+
+@media(prefers-reduced-motion:reduce)
+{
+*
+{
+transition:none!important;
+}
+
+html
+{
+scroll-behavior:auto;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="sottotitolo-alto">Educazione civica • Anno scolastico 26/27</div>
+<h1>La Gazzetta del Sidereus</h1>
+<p>Galileo Galilei — 4ª B SA</p>
+</header>
+
+<nav>
+<a href="#rubriche">Rubriche della classe</a>
+</nav>
+
+<main>
+
+<section class="sezione-intro">
+<h2>Galileo Galilei: note introduttive</h2>
+
+<article id="vita-opere" class="blocco-appunti">
+<h3>Vita e opere</h3>
+<p>
+Galileo Galilei nasce a Pisa nel 1564 da una famiglia della media borghesia e si iscrive a medicina su spinta del padre, ma abbandona presto gli studi per tornare a Firenze e dedicarsi alla matematica e alla fisica con l'aiuto di Ostilio Ricci. Dopo aver scoperto l'isocronismo delle oscillazioni pendolari ed elaborato la bilancetta per il peso specifico, ottiene la cattedra di matematica a Pisa, dove formula la legge sulla caduta dei gravi, per poi insegnare a Padova e costruire il cannocchiale con cui compie decisive scoperte astronomiche.
+</p>
+<p>
+Le sue osservazioni e l'adesione alle idee copernicane gli attirano l'ostilità degli aristotelici e della Chiesa, che lo ammonisce tramite il cardinale Bellarmino; dopo la pubblicazione nel 1632 del <em>Dialogo sopra i due massimi sistemi del mondo</em>, viene processato a Roma dal Sant'Uffizio, abiura nel 1633 e trascorre il confino tra Siena e Arcetri, assistito dalla figlia suor Maria Celeste, fino alla morte nel 1642, scrivendo negli ultimi anni i <em>Discorsi e dimostrazioni matematiche intorno a due nuove scienze</em> e affermandosi come figura centrale della rivoluzione scientifica tra Copernico e Newton.
+</p>
+</article>
+
+<article id="scienza-fede" class="blocco-appunti">
+<h3>Scienza e fede</h3>
+<p>
+Sul piano del rapporto tra scienza e fede, affrontato soprattutto nelle lettere copernicane, Galilei sostiene che non debba esserci alcun reale contrasto tra la natura, oggetto della scienza, e la Bibbia, poiché entrambe derivano da Dio e hanno un'origine comune; eventuali attriti sono soltanto apparenti e richiedono una reinterpretazione del testo sacro per ristabilire l'armonia.
+</p>
+<p>
+Secondo Galilei Dio parla attraverso due modalità distinte con linguaggi, compiti e campi differenti: la Bibbia usa un linguaggio accessibile al popolo per finalità etico-religiose e di salvezza, mentre la natura è scritta in un linguaggio matematico ed è finalizzata alla conoscenza del mondo in cui viviamo, rendendo la scienza autonoma rispetto alla religione e avviandone la laicizzazione.
+</p>
+</article>
+
+<article id="metodo-scientifico" class="blocco-appunti">
+<h3>Il metodo scientifico</h3>
+<p>
+Il contributo filosofico decisivo di Galilei risiede nella definizione del metodo scientifico, che applica ampiamente in opere come il <em>Dialogo</em>, i <em>Discorsi</em> e il <em>Saggiatore</em> e che si articola in due fasi strettamente legate: il momento risolutivo o analitico, in cui un fenomeno viene osservato, scomposto in elementi semplici, quantitativi e misurabili e tradotto in un'ipotesi matematica, e il momento compositivo o sintetico, in cui uno o più esperimenti verificano o confutano l'ipotesi, costringendo a ripartire in caso di smentita o trasformandola in legge se confermata.
+</p>
+<p>
+A questo percorso si collegano le sensate esperienze, ossia l'osservazione sensibile e l'induzione a partire da singoli casi, e le necessarie dimostrazioni, ossia il ragionamento logico-matematico e deduttivo che consente di ricavare leggi rigorose come il principio d'inerzia e la caduta dei gravi, rendendo Galilei il padre della scienza moderna.
+</p>
+</article>
+
+<article id="riabilitazione" class="blocco-appunti">
+<h3>Riabilitazione e rapporto con la Chiesa</h3>
+<p>
+Nel 1979 Giovanni Paolo II riapre simbolicamente il caso di Galileo Galilei per risanare la storica frattura tra ricerca scientifica e fede, ricordando che in precedenza lo scienziato era stato sostenuto dalla stessa Chiesa prima di venire condannato nel 1633 dal Sant'Uffizio agli arresti domiciliari come veementemente sospetto di eresia per aver difeso le tesi copernicane e l'eliocentrismo nel <em>Dialogo sui massimi sistemi</em>.
+</p>
+<p>
+Nel solco del Concilio Vaticano II e della <em>Gaudium et spes</em> sulla legittima autonomia della scienza, l'iniziativa del pontefice non puntava a riaprire giuridicamente il processo ma a superare il mito di Galileo — alimentato dall'anticlericalismo ottocentesco — attraverso una purificazione della memoria, culminata nei lavori della Commissione Galileo, nel discorso del 1992 che riconobbe l'errore commesso e in successive iniziative di confronto tra scienziati e teologi come il Giubileo degli scienziati del 2000 e il progetto STOQ.
+</p>
+</article>
+
+</section>
+
+<section id="rubriche" class="sezione-rubriche">
+<h2>Rubriche della classe</h2>
+<p class="descrizione-sezione">
+Qui sotto vanno i link alle altre pagine del lavoro di gruppo.
+</p>
+
+<div class="griglia-link">
+
+<article class="card-articolo">
+<div>
+<span class="etichetta-materia">Filosofia</span>
+<h3>Editoriale: superare l'ipse dixit</h3>
+<p>Articolo sul metodo sperimentale e sul superamento del principio di autorità.</p>
+</div>
+<a href="editoriale.html" class="btn-leggi">Apri pagina &rarr;</a>
+</article>
+
+<article class="card-articolo">
+<div>
+<span class="etichetta-materia">Italiano e Filosofia</span>
+<h3>Intervista doppia: Salviati e Simplicio</h3>
+<p>Botta e risposta tra chi difende il metodo galileiano e chi resta legato alla tradizione, sul modello del <em>Dialogo</em>.</p>
+</div>
+<a href="intervista.html" class="btn-leggi">Apri pagina &rarr;</a>
+</article>
+
+<article class="card-articolo">
+<div>
+<span class="etichetta-materia">Italiano</span>
+<h3>La favola dei suoni</h3>
+<p>Analisi del passo del <em>Saggiatore</em> su curiosità, osservazione e prosa scientifica.</p>
+</div>
+<a href="favola-suoni.html" class="btn-leggi">Apri pagina &rarr;</a>
+</article>
+
+<article class="card-articolo">
+<div>
+<span class="etichetta-materia">Educazione Civica</span>
+<h3>Posta dei lettori e fact-checking</h3>
+<p>Risposte ai dubbi sulle macchie solari e sui satelliti di Giove, collegando verifica delle fonti e fake news.</p>
+</div>
+<a href="fact-checking.html" class="btn-leggi">Apri pagina &rarr;</a>
+</article>
+
+<article class="card-articolo">
+<div>
+<span class="etichetta-materia">Filosofia e Fisica</span>
+<h3>Il gran libro della natura e il mondo di carta</h3>
+<p>Confronto tra matematica ed esperienza diretta e il restare chiusi sui libri di Aristotele.</p>
+</div>
+<a href="gran-libro.html" class="btn-leggi">Apri pagina &rarr;</a>
+</article>
+
+<article class="card-articolo">
+<div>
+<span class="etichetta-materia">Compito di realtà</span>
+<h3>Dialogo moderno</h3>
+<p>Scena con Salviati e Simplicio su temi di oggi come intelligenza artificiale, clima e fake news.</p>
+</div>
+<a href="dialogo-moderno.html" class="btn-leggi">Apri pagina &rarr;</a>
+</article>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<p><strong>La Gazzetta del Sidereus</strong> — Bozza HTML per Filosofia ed Educazione Civica</p>
+<p>4ª B Scienze Applicate — A.S. 2026/27</p>
+</footer>
+
+</body>
+</html>
